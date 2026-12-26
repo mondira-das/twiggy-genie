@@ -34,7 +34,6 @@ interface RawDish {
   rating: number;
 }
 
-
 function findDatasetFile(fileName: string): string {
   const candidates = [
     path.join(process.cwd(), fileName),
@@ -62,13 +61,15 @@ export function seedDatabase(db: DatabaseSync): {
   demoSeeded: boolean;
 } {
   const existingCount = db
-    .prepare("SELECT COUNT(*) as c FROM restaurants")
-    .get() as { c: number };
+  .prepare("SELECT COUNT(*) as c FROM restaurants")
+  .get() as { c: number };
 
-  let restaurantsSeeded = 0;
-  let dishesSeeded = 0;
+let restaurantsSeeded = 0;
+let dishesSeeded = 0;
 
-  if (existingCount.c >= 0) {
+// Import the supplied JSON dataset only when the database is empty.
+// An already-populated production database must not depend on JSON files.
+if (existingCount.c === 0) {
     const rawRestaurants: RawRestaurant[] = JSON.parse(
       fs.readFileSync(findDatasetFile("restaurants.json"), "utf8")
     );
