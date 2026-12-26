@@ -2,8 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
     outputFileTracingIncludes: {
-    "/*": ["./data/twiggy.db"],
-  },
+  "/*": [
+    "./data/twiggy.db",
+    "./restaurants.json",
+    "./dishes.json",
+  ],
+},
   images: {
     unoptimized: true,
   },
