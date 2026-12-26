@@ -34,16 +34,27 @@ interface RawDish {
   rating: number;
 }
 
+
 function findDatasetFile(fileName: string): string {
   const candidates = [
     path.join(process.cwd(), fileName),
+    path.join(process.cwd(), "data", fileName),
+    path.join(process.cwd(), ".next", "server", fileName),
     path.resolve(__dirname, "..", "..", fileName),
+    path.resolve(__dirname, "..", "..", "..", fileName),
   ];
-  for (const p of candidates) {
-    if (fs.existsSync(p)) return p;
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
   }
-  throw new Error(`Could not find supplied dataset file: ${fileName}`);
+
+  throw new Error(
+    `Could not find supplied dataset file: ${fileName}. Checked: ${candidates.join(", ")}`
+  );
 }
+
 
 export function seedDatabase(db: DatabaseSync): {
   restaurantsSeeded: number;
