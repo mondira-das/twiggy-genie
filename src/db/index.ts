@@ -10,9 +10,22 @@ const globalForDb = globalThis as typeof globalThis & {
 };
 
 export function getDbPath(): string {
-  return process.env.TWIGGY_DB_PATH
-    ? path.resolve(process.env.TWIGGY_DB_PATH)
-    : path.join(process.cwd(), "data", "twiggy.db");
+  if (process.env.TWIGGY_DB_PATH) {
+    return path.resolve(process.env.TWIGGY_DB_PATH);
+  }
+
+  if (process.env.VERCEL === "1") {
+    const sourcePath = path.join(process.cwd(), "data", "twiggy.db");
+    const tempPath = "/tmp/twiggy-genie.db";
+
+    if (!fs.existsSync(tempPath)) {
+      fs.copyFileSync(sourcePath, tempPath);
+    }
+
+    return tempPath;
+  }
+
+  return path.join(process.cwd(), "data", "twiggy.db");
 }
 
 export function getUploadsDir(): string {
