@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #faf5ee;
+  --color-ivory: #fffdf9;
+  --color-sand: #f2e8dc;
+  --color-sand-border: #e6d7c6;
+  --color-peach: #fceee3;
+  --color-blush: #f8e8e9;
+  --color-burgundy: #6b1d2a;
+  --color-burgundy-dark: #4e131d;
+  --color-burgundy-soft: #f5e6e8;
+  --color-terracotta: #c95a2e;
+  --color-terracotta-light: #e06d3b;
+  --color-terracotta-soft: #fcece4;
+  --color-charcoal: #231f20;
+  --color-muted: #665c58;
+  --color-sage: #2b6a48;
+  --color-sage-soft: #e6f2ea;
+  --color-amber: #9e5d06;
+  --color-amber-soft: #fdf2df;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces", "Georgia", serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-page: #faf5ee;
+  --bg-surface: #fffdf9;
+  --bg-subtle: #f2e8dc;
+  --border-soft: #e6d7c6;
+  --text-primary: #231f20;
+  --text-secondary: #665c58;
+  --accent-burgundy: #6b1d2a;
+  --accent-terracotta: #c95a2e;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Warm, border-light premium cards */
+.twiggy-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(230, 215, 198, 0.72);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 18px -10px rgba(35, 31, 32, 0.14), 0 1px 3px rgba(35, 31, 32, 0.04);
+}
+
+.twiggy-card-hover {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.twiggy-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 90, 46, 0.32);
+  box-shadow: 0 18px 34px -18px rgba(107, 29, 42, 0.24),
+    0 6px 14px -8px rgba(35, 31, 32, 0.08);
+}
+
+/* Subtle image hover zoom */
+.twiggy-img-zoom {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .twiggy-img-zoom,
+.twiggy-card-hover:hover .twiggy-img-zoom {
+  transform: scale(1.045);
+}
+
+@keyframes twiggy-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.twiggy-skeleton {
+  background: linear-gradient(90deg, #efe6db 25%, #f9f4ed 50%, #efe6db 75%);
+  background-size: 200% 100%;
+  animation: twiggy-shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.75rem;
+}
+
+@keyframes twiggy-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.twiggy-fade-in {
+  animation: twiggy-fade-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes twiggy-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.twiggy-bob {
+  animation: twiggy-bob 3.2s ease-in-out infinite;
+}
+
+@keyframes twiggy-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.twiggy-pop {
+  animation: twiggy-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes twiggy-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.twiggy-slide-up {
+  animation: twiggy-slide-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8c7b3;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfa68b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
